@@ -1,0 +1,48 @@
+<mxfile host="app.diagrams.net" modified="2025-02-08T12:00:00.000Z" agent="Cursor" version="22.0.0" etag="c4-mvp" type="device">
+  <diagram name="C4 Контекст — MVP" id="c4-context-mvp">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- C4 Person: Пациент -->
+        <mxCell id="person_patient" value="&lt;b&gt;Пациент&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;Клиент медицинского центра&lt;/span&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="50" height="90" as="geometry"/>
+        </mxCell>
+        <!-- C4 Person: Сотрудник ресепшена -->
+        <mxCell id="person_reception" value="&lt;b&gt;Сотрудник ресепшена&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;Видит записи, напоминает за день до приёма&lt;/span&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="320" width="50" height="90" as="geometry"/>
+        </mxCell>
+        <!-- C4 Person: Специалист медик -->
+        <mxCell id="person_doctor" value="&lt;b&gt;Специалист медик&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;Журнал приёма, напоминания о записях&lt;/span&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="520" width="50" height="90" as="geometry"/>
+        </mxCell>
+        <!-- C4 System: MVP -->
+        <mxCell id="system_mvp" value="&lt;b&gt;Система записи на приём Медикаменте (MVP)&lt;/b&gt;&lt;br&gt;&lt;hr&gt;&lt;span style=&quot;font-size: 11px;&quot;&gt;Портал для самостоятельной записи пациента на приём. Журнал записей для ресепшена и специалиста. Напоминания за день до приёма — пациенту и специалисту. Разграничение доступа по ролям (RBAC/ABAC). Категории данных пациентов.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="320" y="180" width="420" height="340" as="geometry"/>
+        </mxCell>
+        <!-- C4 System_Ext: Сервис уведомлений -->
+        <mxCell id="ext_notify" value="&lt;b&gt;Сервис уведомлений&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;E-mail / SMS для напоминаний о записи&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="300" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <!-- Edges: Person -> System -->
+        <mxCell id="e_patient" value="Самостоятельная запись на приём, просмотр своих записей" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="person_patient" target="system_mvp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_reception" value="Просмотр записей, напоминания пациенту и специалисту" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="person_reception" target="system_mvp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_doctor" value="Журнал приёма, получение напоминаний о записях" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="person_doctor" target="system_mvp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Edge: System -> External -->
+        <mxCell id="e_notify" value="Отправка напоминаний за день до приёма" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="system_mvp" target="ext_notify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Title -->
+        <mxCell id="title" value="C4 Контекст — проект архитектуры MVP (Медикаменте)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="500" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
